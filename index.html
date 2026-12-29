@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#09090b">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>MinhNX Store — Kho Ứng Dụng Android &amp; TV</title>
+    <meta name="description" content="Cửa hàng ứng dụng chính thức MinhNX Store. Chỉ hiển thị phiên bản mới nhất, bản cũ yêu cầu cài MinhNX Store.">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='o' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ff7a00'/%3E%3Cstop offset='100%25' stop-color='%23ea580c'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%2309090b'/%3E%3Crect x='3' y='3' width='58' height='58' rx='14' fill='none' stroke='url(%23o)' stroke-width='2.5'/%3E%3Cpath d='M16 24h32l-3.2 26a4 4 0 0 1-4 3.5H23.2a4 4 0 0 1-4-3.5L16 24Z' fill='url(%23o)'/%3E%3Cpath d='M23 24v-4.5a9 9 0 0 1 18 0V24' fill='none' stroke='%2309090b' stroke-width='3.8' stroke-linecap='round'/%3E%3Cpath d='M23 24v-4.5a9 9 0 0 1 18 0V24' fill='none' stroke='%23ffedd5' stroke-width='1.5' stroke-linecap='round'/%3E%3Cpath d='M23 44V32l9 7.5L41 32v12' fill='none' stroke='%2309090b' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+    <style>
+        :root {
+            --bg-black: #09090b;
+            --bg-card: #111114;
+            --bg-card-2: #18181d;
+            --bg-glass: rgba(9, 9, 11, 0.88);
+            --text-main: #fafafa;
+            --text-muted: #a1a1aa;
+            --border-dark: #27272a;
+            --orange: #f97316;
+            --orange-bright: #fb923c;
+            --orange-deep: #ea580c;
+            --orange-soft: rgba(249, 115, 22, 0.14);
+            --orange-glow: rgba(249, 115, 22, 0.32);
+            --danger-bg: rgba(239, 68, 68, 0.12);
+            --danger-border: rgba(239, 68, 68, 0.45);
+            --danger-text: #fca5a5;
+            --radius-sm: 10px;
+            --radius-md: 14px;
+            --radius-lg: 18px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-black);
+            color: var(--text-main);
+            line-height: 1.5;
+            min-height: 100vh;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :focus-visible {
+            outline: 3px solid var(--orange-bright);
+            outline-offset: 2px;
+        }
+
+        body.tv-mode :focus-visible,
+        body.tv-mode .app-card:focus {
+            outline: 3px solid var(--orange-bright);
+            outline-offset: 3px;
+            transform: scale(1.02);
+            box-shadow: 0 0 0 6px var(--orange-soft);
+        }
+
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 16px 52px;
+        }
+
+        /* Top bar */
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background-color: var(--bg-glass);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border-dark);
+            margin-bottom: 20px;
+        }
+
+        .topbar-inner {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 12px 16px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            text-decoration: none;
+            color: var(--text-main);
+        }
+
+        .brand-logo {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            flex-shrink: 0;
+            box-shadow: 0 6px 20px var(--orange-glow);
+        }
+
+        .brand-text h1 {
+            font-size: 18px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1.15;
+        }
+
+        .brand-text h1 span {
+            color: var(--orange);
+        }
+
+        .brand-text small {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .search-wrap {
+            flex: 1 1 240px;
+            max-width: 380px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 9px 14px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-dark);
+            background-color: var(--bg-card);
+            color: var(--text-main);
+            font-size: 14px;
+        }
+
+        .search-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .top-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 8px 14px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-dark);
+            background-color: var(--bg-card-2);
+            color: var(--text-main);
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background-color 0.15s, border-color 0.15s, transform 0.08s;
+            white-space: nowrap;
+        }
+
+        .btn:hover {
+            border-color: var(--orange);
+            color: var(--orange-bright);
+        }
+
+        .btn:active {
+            transform: scale(0.97);
+        }
+
+        .btn-orange {
+            background: linear-gradient(135deg, var(--orange-bright), var(--orange-deep));
+            border-color: var(--orange);
+            color: #09090b;
+        }
+
+        .btn-orange:hover {
+            background: linear-gradient(135deg, #fdba74, var(--orange));
+            border-color: var(--orange-bright);
+            color: #09090b;
+        }
+
+        .btn-active {
+            background-color: var(--orange-soft);
+            border-color: var(--orange);
+            color: var(--orange-bright);
+        }
+
+        /* Controls */
+        .controls-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .chip {
+            padding: 6px 14px;
+            border-radius: 999px;
+            border: 1px solid var(--border-dark);
+            background-color: var(--bg-card);
+            color: var(--text-muted);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .chip:hover {
+            color: var(--text-main);
+            border-color: var(--orange);
+        }
+
+        .chip.active {
+            background-color: var(--orange-soft);
+            color: var(--orange-bright);
+            border-color: var(--orange);
+        }
+
+        .sync-status {
+            font-size: 12px;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: var(--orange);
+            box-shadow: 0 0 8px var(--orange);
+            display: inline-block;
+        }
+
+        .dot.offline {
+            background-color: #71717a;
+            box-shadow: none;
+        }
+
+        /* Sections */
+        .section-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .section-sub {
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        /* Featured */
+        .featured-card {
+            background: radial-gradient(circle at top right, rgba(249, 115, 22, 0.16), transparent 55%), var(--bg-card);
+            border: 1px solid rgba(249, 115, 22, 0.35);
+            border-radius: var(--radius-lg);
+            padding: 22px;
+            margin-bottom: 24px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+        }
+
+        .featured-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            min-width: 0;
+            flex: 1 1 320px;
+        }
+
+        .featured-icon {
+            width: 66px;
+            height: 66px;
+            border-radius: 16px;
+            flex-shrink: 0;
+            box-shadow: 0 8px 24px var(--orange-glow);
+        }
+
+        .featured-info h2 {
+            font-size: 22px;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        .featured-info p {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .featured-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .featured-actions .btn-orange {
+            padding: 11px 22px;
+            font-size: 15px;
+        }
+
+        /* App Grid */
+        .app-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 16px;
+        }
+
+        .app-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-dark);
+            border-radius: var(--radius-md);
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            transition: border-color 0.15s, transform 0.12s;
+            cursor: pointer;
+        }
+
+        .app-card:hover {
+            border-color: var(--orange);
+        }
+
+        .app-card-head {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .app-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 13px;
+            flex-shrink: 0;
+        }
+
+        .app-name {
+            font-size: 16px;
+            font-weight: 700;
+            line-height: 1.25;
+            word-break: break-word;
+        }
+
+        .app-pkg {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 11.5px;
+            color: var(--text-muted);
+            word-break: break-all;
+        }
+
+        .badge-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .badge {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background-color: var(--bg-card-2);
+            color: var(--text-muted);
+            border: 1px solid var(--border-dark);
+        }
+
+        .badge-ver {
+            background-color: var(--orange-soft);
+            color: var(--orange-bright);
+            border-color: rgba(249, 115, 22, 0.35);
+        }
+
+        .badge-new {
+            background-color: var(--orange);
+            color: #09090b;
+            border-color: var(--orange);
+        }
+
+        .app-desc {
+            font-size: 13px;
+            color: var(--text-muted);
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            min-height: 38px;
+        }
+
+        .app-footer {
+            margin-top: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding-top: 10px;
+            border-top: 1px solid var(--border-dark);
+        }
+
+        .app-size {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        /* Legacy lock notice */
+        .legacy-lock {
+            background-color: var(--bg-card-2);
+            border: 1px dashed rgba(249, 115, 22, 0.5);
+            border-radius: var(--radius-sm);
+            padding: 14px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            font-size: 13px;
+        }
+
+        .legacy-lock strong {
+            color: var(--orange-bright);
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .state-box {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-dark);
+            border-radius: var(--radius-md);
+            padding: 36px 20px;
+            text-align: center;
+            color: var(--text-muted);
+        }
+
+        .state-error {
+            background-color: var(--danger-bg);
+            border-color: var(--danger-border);
+            color: var(--danger-text);
+        }
+
+        /* Modal */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background-color: rgba(0, 0, 0, 0.78);
+            z-index: 100;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-dark);
+            border-radius: var(--radius-lg);
+            width: 100%;
+            max-width: 620px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .modal-head {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .modal-meta-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 10px;
+            background-color: var(--bg-card-2);
+            border: 1px solid var(--border-dark);
+            border-radius: var(--radius-sm);
+            padding: 12px;
+            font-size: 12px;
+        }
+
+        .modal-meta-grid span {
+            display: block;
+            color: var(--text-muted);
+        }
+
+        .modal-meta-grid strong {
+            font-size: 13px;
+            color: var(--text-main);
+        }
+
+        .changelog-box {
+            background-color: var(--bg-card-2);
+            border: 1px solid var(--border-dark);
+            border-radius: var(--radius-sm);
+            padding: 12px 14px;
+            font-size: 13px;
+            white-space: pre-wrap;
+            word-break: break-word;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .sha-box {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            background-color: var(--bg-card-2);
+            border: 1px solid var(--border-dark);
+            border-radius: var(--radius-sm);
+            padding: 10px 12px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 11.5px;
+            word-break: break-all;
+        }
+
+        .toast {
+            position: fixed;
+            left: 50%;
+            bottom: 20px;
+            transform: translateX(-50%) translateY(90px);
+            background-color: var(--bg-card-2);
+            color: var(--text-main);
+            border: 1px solid var(--orange);
+            padding: 12px 18px;
+            border-radius: 10px;
+            font-size: 13px;
+            max-width: 92vw;
+            width: max-content;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.25s ease;
+            z-index: 200;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        footer {
+            margin-top: 32px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border-dark);
+            text-align: center;
+            font-size: 12.5px;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a href="#" class="brand" onclick="resetFilters(event)">
+                <svg class="brand-logo" viewBox="0 0 64 64" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="mxGradTop" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#ff8a1e"/>
+                            <stop offset="100%" stop-color="#ea580c"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="64" height="64" rx="16" fill="#09090b"/>
+                    <rect x="2.5" y="2.5" width="59" height="59" rx="14" fill="none" stroke="url(#mxGradTop)" stroke-width="2.5"/>
+                    <path d="M15 24h34l-3.4 27a4.2 4.2 0 0 1-4.2 3.7H22.6a4.2 4.2 0 0 1-4.2-3.7L15 24Z" fill="url(#mxGradTop)"/>
+                    <path d="M22.5 24v-4.5a9.5 9.5 0 0 1 19 0V24" fill="none" stroke="#09090b" stroke-width="4.2" stroke-linecap="round"/>
+                    <path d="M22.5 24v-4.5a9.5 9.5 0 0 1 19 0V24" fill="none" stroke="#ffedd5" stroke-width="1.6" stroke-linecap="round"/>
+                    <path d="M22 45V32.5L32 41l10-8.5V45" fill="none" stroke="#09090b" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <div class="brand-text">
+                    <h1>MinhNX <span>Store</span></h1>
+                    <small>Chỉ bản mới nhất • Android &amp; TV</small>
+                </div>
+            </a>
+
+            <div class="search-wrap">
+                <input id="searchInput" class="search-input" type="search" placeholder="Tìm ứng dụng, com.minhnx.*, phiên bản..." oninput="renderAll()">
+            </div>
+
+            <div class="top-actions">
+                <button class="btn btn-orange" id="installStoreTopBtn" type="button" style="display:none;" onclick="installStoreApp()">Tải MinhNX Store</button>
+                <button class="btn" id="tvToggleBtn" type="button" onclick="toggleTvMode()">Chế độ TV</button>
+                <button class="btn" id="syncBtn" type="button" onclick="loadReleases(true)">Đồng bộ</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="controls-bar">
+            <div class="chips" id="categoryChips">
+                <button class="chip active" type="button" data-cat="all" onclick="setCategory('all')">Tất cả</button>
+                <button class="chip" type="button" data-cat="launcher" onclick="setCategory('launcher')">Tiện ích &amp; Launcher</button>
+                <button class="chip" type="button" data-cat="media" onclick="setCategory('media')">Media &amp; Giải trí</button>
+                <button class="chip" type="button" data-cat="kids" onclick="setCategory('kids')">Học tập &amp; Trẻ em</button>
+                <button class="chip" type="button" data-cat="tools" onclick="setCategory('tools')">Công cụ</button>
+            </div>
+            <div class="sync-status">
+                <span class="dot" id="statusDot"></span>
+                <span id="statusText">Đang khởi tạo...</span>
+            </div>
+        </div>
+
+        <section id="featuredSection" style="display:none;">
+            <div class="section-title">
+                <span>Mới lên kệ</span>
+                <span class="section-sub" id="statsSummary"></span>
+            </div>
+            <div id="featuredCard"></div>
+        </section>
+
+        <section>
+            <div class="section-title">
+                <span>Danh sách ứng dụng (bản mới nhất)</span>
+                <span class="section-sub" id="gridCount"></span>
+            </div>
+            <div id="appsContainer">
+                <div class="state-box">Đang đồng bộ danh sách ứng dụng...</div>
+            </div>
+        </section>
+
+        <footer>
+            <p>© 2026 MinhNX Store • Muốn tìm hoặc hạ cấp phiên bản cũ, vui lòng cài đặt ứng dụng MinhNX Store.</p>
+        </footer>
+    </div>
+
+    <!-- Detail Modal -->
+    <div class="modal-backdrop" id="detailModal" onclick="if (event.target === this) closeModal()">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <div class="modal-head">
+                <div style="display:flex;align-items:center;gap:12px;">
+                    <div id="modalIcon" style="width:54px;height:54px;flex-shrink:0;"></div>
+                    <div>
+                        <h2 id="modalTitle" style="font-size:20px;line-height:1.2;"></h2>
+                        <div class="app-pkg" id="modalPkg"></div>
+                    </div>
+                </div>
+                <button class="btn" type="button" onclick="closeModal()">Đóng</button>
+            </div>
+
+            <div class="modal-meta-grid" id="modalMeta"></div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:8px;" id="modalActions"></div>
+
+            <div id="modalShaWrap" style="display:none;">
+                <div style="font-size:12px;color:var(--text-muted);margin-bottom:4px;">Mã kiểm tra SHA-256</div>
+                <div class="sha-box">
+                    <span id="modalShaText"></span>
+                    <button class="btn" type="button" onclick="copyText(document.getElementById('modalShaText').textContent, this)">Copy</button>
+                </div>
+            </div>
+
+            <div id="modalChangelogWrap" style="display:none;">
+                <div style="font-size:13px;font-weight:700;margin-bottom:6px;color:var(--orange-bright);">Ghi chú bản mới nhất</div>
+                <div class="changelog-box" id="modalChangelog"></div>
+            </div>
+
+            <div class="legacy-lock" id="modalLegacyLock">
+                <div>
+                    <strong>Kho lưu trữ cũ bị khóa trên web</strong>
+                    <span>Muốn tìm phiên bản cũ hơn, bắt buộc tải và mở ứng dụng MinhNX Store.</span>
+                </div>
+                <button class="btn btn-orange" type="button" id="modalStoreBtn" onclick="installStoreApp()">Tải MinhNX Store</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+        const OWNER = "xuanminh90";
+        const REPO = "MinhNX-Releases";
+        const API_URL = `https://api.github.com/repos/${OWNER}/${REPO}/releases?per_page=100`;
+        const CACHE_KEY = "minhnx_store_orange_cache_v1";
+
+        const LOGO_VARIANTS = [
+            ["#ff8a1e", "#ea580c"],
+            ["#fb923c", "#c2410c"],
+            ["#f97316", "#9a3412"],
+            ["#ffa94d", "#e8590c"]
+        ];
+
+        let allApps = [];
+        let storeApp = null;
+        let activeCategory = "all";
+        let totalDownloads = 0;
+
+        function getVariant(seed) {
+            let h = 0;
+            for (let i = 0; i < seed.length; i++) h = (h * 31 + seed.charCodeAt(i)) | 0;
+            return LOGO_VARIANTS[Math.abs(h) % LOGO_VARIANTS.length];
+        }
+
+        function createLogoSvg(seed, radius = 14) {
+            const [c1, c2] = getVariant(seed || "MX");
+            const gradId = "mx_" + Math.abs(seed.split("").reduce((a, c) => ((a * 31 + c.charCodeAt(0)) | 0), 13));
+            return `
+                <svg viewBox="0 0 64 64" style="width:100%;height:100%;display:block;border-radius:${radius}px;" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="${gradId}" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="${c1}"/>
+                            <stop offset="100%" stop-color="${c2}"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="64" height="64" rx="${radius}" fill="#09090b"/>
+                    <rect x="2.5" y="2.5" width="59" height="59" rx="${Math.max(6, radius - 2)}" fill="none" stroke="url(#${gradId})" stroke-width="2.4"/>
+                    <path d="M15 24h34l-3.4 27a4.2 4.2 0 0 1-4.2 3.7H22.6a4.2 4.2 0 0 1-4.2-3.7L15 24Z" fill="url(#${gradId})"/>
+                    <path d="M22.5 24v-4.5a9.5 9.5 0 0 1 19 0V24" fill="none" stroke="#09090b" stroke-width="4.2" stroke-linecap="round"/>
+                    <path d="M22.5 24v-4.5a9.5 9.5 0 0 1 19 0V24" fill="none" stroke="#ffedd5" stroke-width="1.6" stroke-linecap="round"/>
+                    <path d="M22 45V32.5L32 41l10-8.5V45" fill="none" stroke="#09090b" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            `;
+        }
+
+        function formatBytes(bytes) {
+            if (!bytes && bytes !== 0) return "—";
+            if (bytes === 0) return "0 B";
+            const k = 1024;
+            const sizes = ["B", "KB", "MB", "GB"];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return `${parseFloat((bytes / Math.pow(k, i)).toFixed(2))} ${sizes[i]}`;
+        }
+
+        function formatDate(iso) {
+            if (!iso) return "—";
+            return new Date(iso).toLocaleDateString("vi-VN", {
+                timeZone: "Asia/Ho_Chi_Minh",
+                day: "2-digit",
+                month: "2-digit",
+                year: "numeric"
+            });
+        }
+
+        function escapeHtml(str) {
+            return String(str || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        function hasValidTitle(rel) {
+            const raw = String(rel && rel.name || "").trim();
+            if (!raw) return false;
+            const lower = raw.toLowerCase();
+            if (["untitled", "no title", "null", "undefined", "phiên bản", "version"].includes(lower)) {
+                return false;
+            }
+            if (/^phiên bản(\s+v?\d+)?$/i.test(raw)) return false;
+            return true;
+        }
+
+        function showToast(msg) {
+            const el = document.getElementById("toast");
+            el.textContent = msg;
+            el.classList.add("show");
+            clearTimeout(el._t);
+            el._t = setTimeout(() => el.classList.remove("show"), 4200);
+        }
+
+        function copyText(text, btn) {
+            navigator.clipboard.writeText(text).then(() => {
+                const old = btn.textContent;
+                btn.textContent = "Đã chép";
+                setTimeout(() => { btn.textContent = old; }, 1500);
+            });
+        }
+
+        function toggleTvMode() {
+            const on = document.body.classList.toggle("tv-mode");
+            document.getElementById("tvToggleBtn").classList.toggle("btn-active", on);
+            showToast(on ? "Đã bật chế độ TV (viền cam D-pad)." : "Đã tắt chế độ TV.");
+        }
+
+        function detectCategory(pkg, name, body) {
+            const text = `${pkg} ${name} ${body}`.toLowerCase();
+            if (/behocchu|hoc|be|kid|tre|game|dress/.test(text)) return "kids";
+            if (/kara|video|tv|iptv|media|music|phim/.test(text)) return "media";
+            if (/launcher|store|home|widget/.test(text)) return "launcher";
+            return "tools";
+        }
+
+        function detectPlatforms(pkg, name, body) {
+            const text = `${pkg} ${name} ${body}`.toLowerCase();
+            const tags = ["Phone"];
+            if (/tablet|pad|tab/.test(text)) tags.push("Tablet");
+            if (/tv|kara|box|d-pad|remote|behocchu/.test(text)) tags.push("TV");
+            return tags;
+        }
+
+        function extractSha256(body, apk) {
+            if (apk && apk.digest && /^sha256:/i.test(apk.digest)) {
+                return apk.digest.trim();
+            }
+            const m = String(body || "").match(/sha256:[0-9a-f]{64}/i);
+            return m ? m[0] : "";
+        }
+
+        function parseReleaseMeta(rel) {
+            const tag = rel.tag_name || "";
+            const apk = (rel.assets || []).find(a => a.name && a.name.toLowerCase().endsWith(".apk"));
+            let pkg = tag;
+            let version = "";
+
+            const tagMatch = tag.match(/^([a-zA-Z0-9._-]+?)_v?(\d+\.\d+.*)$/);
+            if (tagMatch) {
+                pkg = tagMatch[1];
+                version = tagMatch[2];
+            } else if (apk) {
+                const apkMatch = apk.name.match(/^([a-zA-Z0-9._-]+?)-v?(\d+\.\d+.*)\.apk$/i);
+                if (apkMatch) {
+                    pkg = apkMatch[1];
+                    version = apkMatch[2];
+                } else {
+                    pkg = apk.name.replace(/\.apk$/i, "");
+                }
+            }
+
+            const displayName = (rel.name || pkg).replace(/\s+v?\d+\.\d+.*$/i, "").trim() || pkg;
+            const category = detectCategory(pkg, displayName, rel.body || "");
+            const platforms = detectPlatforms(pkg, displayName, rel.body || "");
+            const sha256 = extractSha256(rel.body, apk);
+
+            return { pkg, version: version || tag, displayName, apk, category, platforms, sha256 };
+        }
+
+        function buildLatestAppsList(releases) {
+            const map = new Map();
+            let dlSum = 0;
+
+            for (const rel of releases) {
+                const meta = parseReleaseMeta(rel);
+                const key = meta.pkg.toLowerCase();
+                if (map.has(key)) continue; // Chỉ giữ bản mới nhất
+
+                const apkDownloads = Number((meta.apk && meta.apk.download_count) || 0);
+                dlSum += apkDownloads;
+
+                map.set(key, {
+                    key,
+                    pkg: meta.pkg,
+                    displayName: meta.displayName,
+                    category: meta.category,
+                    platforms: meta.platforms,
+                    downloads: apkDownloads,
+                    rel,
+                    meta
+                });
+            }
+
+            totalDownloads = dlSum;
+
+            const list = Array.from(map.values()).sort((a, b) => {
+                const ta = new Date(a.rel.published_at || a.rel.created_at || 0).getTime();
+                const tb = new Date(b.rel.published_at || b.rel.created_at || 0).getTime();
+                return tb - ta;
+            });
+
+            storeApp = list.find(a => a.pkg.toLowerCase() === "com.minhnx.store" && a.meta.apk) || null;
+            const topBtn = document.getElementById("installStoreTopBtn");
+            topBtn.style.display = storeApp ? "inline-flex" : "none";
+
+            return list;
+        }
+
+        function isRecent(iso, days = 7) {
+            if (!iso) return false;
+            const diff = Date.now() - new Date(iso).getTime();
+            return diff >= 0 && diff <= days * 86400000;
+        }
+
+        function installApk(url, title, fileName) {
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = fileName || "";
+            a.rel = "noopener";
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+
+            const isAndroid = /android/i.test(navigator.userAgent);
+            showToast(isAndroid
+                ? `Đang tải ${title}. Xong hãy chạm thông báo để cài đặt.`
+                : `Đang tải ${fileName || title}. Chép vào thiết bị Android để cài đặt.`);
+        }
+
+        function installStoreApp() {
+            if (storeApp && storeApp.meta.apk) {
+                installApk(storeApp.meta.apk.browser_download_url, "MinhNX Store", storeApp.meta.apk.name);
+            } else {
+                showToast("Hiện chưa có bản APK MinhNX Store khả dụng.");
+            }
+        }
+
+        function setCategory(cat) {
+            activeCategory = cat;
+            document.querySelectorAll("#categoryChips .chip").forEach(btn => {
+                btn.classList.toggle("active", btn.dataset.cat === cat);
+            });
+            renderAll();
+        }
+
+        function resetFilters(e) {
+            if (e) e.preventDefault();
+            document.getElementById("searchInput").value = "";
+            setCategory("all");
+        }
+
+        function openModalByKey(key) {
+            const app = allApps.find(x => x.key === key);
+            if (!app) return;
+
+            const { rel, meta, downloads } = app;
+            const apk = meta.apk;
+
+            document.getElementById("modalIcon").innerHTML = createLogoSvg(app.pkg, 14);
+            document.getElementById("modalTitle").textContent = app.displayName;
+            document.getElementById("modalPkg").textContent = app.pkg;
+
+            document.getElementById("modalMeta").innerHTML = `
+                <div><span>Bản mới nhất</span><strong>v${escapeHtml(meta.version)}</strong></div>
+                <div><span>Cập nhật</span><strong>${formatDate(rel.published_at || rel.created_at)}</strong></div>
+                <div><span>Dung lượng</span><strong>${apk ? formatBytes(apk.size) : "—"}</strong></div>
+                <div><span>Lượt tải</span><strong>${downloads.toLocaleString("vi-VN")}</strong></div>
+            `;
+
+            document.getElementById("modalActions").innerHTML = [
+                apk
+                    ? `<button class="btn btn-orange" type="button" onclick='installApk(${JSON.stringify(apk.browser_download_url)}, ${JSON.stringify(app.displayName)}, ${JSON.stringify(apk.name)})'>Cài đặt bản mới nhất (${formatBytes(apk.size)})</button>`
+                    : "",
+                apk
+                    ? `<button class="btn" type="button" onclick='copyText(${JSON.stringify(apk.browser_download_url)}, this)'>Copy link APK</button>`
+                    : "",
+                `<button class="btn" type="button" onclick='copyText(${JSON.stringify(location.origin + location.pathname + "?app=" + encodeURIComponent(app.pkg))}, this)'>Copy link app</button>`
+            ].join("");
+
+            const shaWrap = document.getElementById("modalShaWrap");
+            if (meta.sha256) {
+                document.getElementById("modalShaText").textContent = meta.sha256;
+                shaWrap.style.display = "block";
+            } else {
+                shaWrap.style.display = "none";
+            }
+
+            const logWrap = document.getElementById("modalChangelogWrap");
+            if (rel.body && rel.body.trim()) {
+                document.getElementById("modalChangelog").textContent = rel.body.trim();
+                logWrap.style.display = "block";
+            } else {
+                logWrap.style.display = "none";
+            }
+
+            document.getElementById("modalStoreBtn").style.display = storeApp ? "inline-flex" : "none";
+            document.getElementById("detailModal").classList.add("open");
+        }
+
+        function closeModal() {
+            document.getElementById("detailModal").classList.remove("open");
+        }
+
+        function renderAll() {
+            const q = document.getElementById("searchInput").value.trim().toLowerCase();
+            const featuredSec = document.getElementById("featuredSection");
+            const featuredCard = document.getElementById("featuredCard");
+            const appsContainer = document.getElementById("appsContainer");
+
+            if (allApps.length > 0 && !q && activeCategory === "all") {
+                const top = allApps[0];
+                const apk = top.meta.apk;
+                featuredSec.style.display = "block";
+                document.getElementById("statsSummary").textContent =
+                    `${allApps.length} ứng dụng • ${totalDownloads.toLocaleString("vi-VN")} lượt tải`;
+                featuredCard.innerHTML = `
+                    <div class="featured-card">
+                        <div class="featured-left">
+                            <div class="featured-icon">${createLogoSvg(top.pkg, 16)}</div>
+                            <div class="featured-info">
+                                <h2>${escapeHtml(top.displayName)} <span class="badge badge-ver" style="vertical-align:middle;">v${escapeHtml(top.meta.version)}</span></h2>
+                                <p>${escapeHtml(top.pkg)} • Cập nhật ${formatDate(top.rel.published_at || top.rel.created_at)}${apk ? " • " + formatBytes(apk.size) : ""}</p>
+                            </div>
+                        </div>
+                        <div class="featured-actions">
+                            ${apk
+                                ? `<button class="btn btn-orange" type="button" onclick='installApk(${JSON.stringify(apk.browser_download_url)}, ${JSON.stringify(top.displayName)}, ${JSON.stringify(apk.name)})'>Cài đặt vào máy</button>`
+                                : ""}
+                            <button class="btn" type="button" onclick='openModalByKey(${JSON.stringify(top.key)})'>Chi tiết</button>
+                        </div>
+                    </div>
+                `;
+            } else {
+                featuredSec.style.display = "none";
+            }
+
+            const filtered = allApps.filter(app => {
+                if (activeCategory !== "all" && app.category !== activeCategory) return false;
+                if (!q) return true;
+                return [
+                    app.displayName,
+                    app.pkg,
+                    app.meta.version,
+                    app.rel.body
+                ].join(" ").toLowerCase().includes(q);
+            });
+
+            document.getElementById("gridCount").textContent = `${filtered.length} ứng dụng`;
+
+            if (filtered.length === 0) {
+                appsContainer.innerHTML = `<div class="state-box">Không tìm thấy ứng dụng nào phù hợp.</div>`;
+                return;
+            }
+
+            appsContainer.innerHTML = `<div class="app-grid">${filtered.map(app => {
+                const apk = app.meta.apk;
+                const shortDesc = (app.rel.body || "").split(/\r?\n/).find(l => l.trim()) || "Bản phát hành mới nhất từ MinhNX Store.";
+                const isNew = isRecent(app.rel.published_at || app.rel.created_at, 7);
+
+                return `
+                    <article class="app-card" tabindex="0" onclick='openModalByKey(${JSON.stringify(app.key)})' onkeydown='if(event.key==="Enter"){openModalByKey(${JSON.stringify(app.key)})}'>
+                        <div class="app-card-head">
+                            <div class="app-icon">${createLogoSvg(app.pkg, 13)}</div>
+                            <div style="min-width:0;">
+                                <div class="app-name">${escapeHtml(app.displayName)}</div>
+                                <div class="app-pkg">${escapeHtml(app.pkg)}</div>
+                            </div>
+                        </div>
+
+                        <div class="badge-row">
+                            <span class="badge badge-ver">v${escapeHtml(app.meta.version)}</span>
+                            ${isNew ? `<span class="badge badge-new">Mới</span>` : ""}
+                            ${app.platforms.map(p => `<span class="badge">${escapeHtml(p)}</span>`).join("")}
+                        </div>
+
+                        <div class="app-desc">${escapeHtml(shortDesc)}</div>
+
+                        <div class="app-footer">
+                            <span class="app-size">${apk ? formatBytes(apk.size) : formatDate(app.rel.published_at)}</span>
+                            ${apk
+                                ? `<button class="btn btn-orange" type="button" onclick='event.stopPropagation();installApk(${JSON.stringify(apk.browser_download_url)}, ${JSON.stringify(app.displayName)}, ${JSON.stringify(apk.name)})'>Cài đặt</button>`
+                                : `<button class="btn" type="button" onclick='event.stopPropagation();openModalByKey(${JSON.stringify(app.key)})'>Chi tiết</button>`}
+                        </div>
+                    </article>
+                `;
+            }).join("")}</div>`;
+        }
+
+        function applyDeepLink() {
+            const params = new URLSearchParams(location.search);
+            const target = params.get("app");
+            if (!target) return;
+            const found = allApps.find(a => a.pkg.toLowerCase() === target.toLowerCase());
+            if (found) openModalByKey(found.key);
+        }
+
+        async function loadReleases(force = false) {
+            const syncBtn = document.getElementById("syncBtn");
+            const dot = document.getElementById("statusDot");
+            const statusText = document.getElementById("statusText");
+
+            syncBtn.disabled = true;
+            statusText.textContent = "Đang đồng bộ...";
+
+            try {
+                const url = force ? `${API_URL}&_t=${Date.now()}` : API_URL;
+                const res = await fetch(url, {
+                    headers: { "Accept": "application/vnd.github+json" },
+                    cache: "no-store"
+                });
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                const data = await res.json();
+                const releases = (Array.isArray(data) ? data : [])
+                    .filter(r => !r.draft && hasValidTitle(r))
+                    .sort((a, b) => new Date(b.published_at || b.created_at || 0) - new Date(a.published_at || a.created_at || 0));
+
+                localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), releases }));
+                allApps = buildLatestAppsList(releases);
+
+                dot.classList.remove("offline");
+                statusText.textContent = `Trực tuyến • ${new Date().toLocaleTimeString("vi-VN")}`;
+                renderAll();
+                if (!force) applyDeepLink();
+            } catch (err) {
+                const cachedRaw = localStorage.getItem(CACHE_KEY);
+                if (cachedRaw) {
+                    const cached = JSON.parse(cachedRaw);
+                    const releases = (cached.releases || []).filter(hasValidTitle);
+                    allApps = buildLatestAppsList(releases);
+                    dot.classList.add("offline");
+                    statusText.textContent = `Bản lưu tạm (${formatDate(new Date(cached.ts).toISOString())})`;
+                    renderAll();
+                    showToast("Đang hiển thị dữ liệu lưu tạm gần nhất.");
+                } else {
+                    dot.classList.add("offline");
+                    statusText.textContent = "Lỗi đồng bộ";
+                    document.getElementById("appsContainer").innerHTML = `
+                        <div class="state-box state-error">
+                            <strong>Không thể tải danh sách ứng dụng.</strong><br>
+                            Chi tiết: ${escapeHtml(err.message)}<br><br>
+                            <button class="btn" type="button" onclick="loadReleases(true)">Thử lại</button>
+                        </div>
+                    `;
+                }
+            } finally {
+                syncBtn.disabled = false;
+            }
+        }
+
+        document.addEventListener("keydown", e => {
+            if (e.key === "Escape") closeModal();
+        });
+
+        loadReleases(false);
+    </script>
+</body>
+</html>
